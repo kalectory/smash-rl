@@ -1,0 +1,4 @@
+-r requirements.txt
+tinker==0.39.0
+tinker-cookbook==0.6.1
+torch>=2.6

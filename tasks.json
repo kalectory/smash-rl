@@ -1,0 +1,50 @@
+[
+  {
+    "cpu_level": 0,
+    "cpu_character": "FOX",
+    "stage": "FINAL_DESTINATION",
+    "opponent": "phillip:bronze"
+  },
+  {
+    "cpu_level": 0,
+    "cpu_character": "FOX",
+    "stage": "BATTLEFIELD",
+    "opponent": "phillip:bronze"
+  },
+  {
+    "cpu_level": 0,
+    "cpu_character": "FOX",
+    "stage": "FINAL_DESTINATION",
+    "opponent": "phillip:gold"
+  },
+  {
+    "cpu_level": 0,
+    "cpu_character": "FOX",
+    "stage": "BATTLEFIELD",
+    "opponent": "phillip:gold"
+  },
+  {
+    "cpu_level": 0,
+    "cpu_character": "FOX",
+    "stage": "FINAL_DESTINATION",
+    "opponent": "phillip:gold"
+  },
+  {
+    "cpu_level": 0,
+    "cpu_character": "FOX",
+    "stage": "BATTLEFIELD",
+    "opponent": "phillip:gold"
+  },
+  {
+    "cpu_level": 0,
+    "cpu_character": "FOX",
+    "stage": "FINAL_DESTINATION",
+    "opponent": "hal:hal-250m"
+  },
+  {
+    "cpu_level": 0,
+    "cpu_character": "FOX",
+    "stage": "BATTLEFIELD",
+    "opponent": "hal:hal-250m"
+  }
+]

@@ -1,0 +1,17 @@
+.venv/
+.deps/
+assets/
+runs/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+*.iso
+*.gcm
+*.slp
+*.onnx
+*.hal
+*.safetensors
+*.pt
+*.zip
