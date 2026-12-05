@@ -8,6 +8,13 @@ Decisions take effect nine frames later. Dolphin pauses while the model answers.
 The default prompt includes movement history, queued inputs, and computed geometry
 and timing facts. This is state-based control, not screenshot control.
 
+## Weights
+
+[Melee decision LoRA on Hugging Face](https://huggingface.co/neilkale/inkling-2-mini-melee-decision-lora)
+contains the PEFT adapter in `round3/`, for
+[Inkling 2 Mini](https://huggingface.co/thinkingmachines/Inkling-2-Mini).
+The weights repo is private; collaborators need Hugging Face access separately.
+
 ## Setup
 
 Linux, Python 3.12, and an ExiAI Dolphin build are required for real games.
