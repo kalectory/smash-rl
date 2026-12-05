@@ -136,6 +136,8 @@ The frame cap is 7,200 (two minutes of game time). Truncated or broken episodes
 are counted and skipped individually; completed siblings can still train. This
 learner does not bootstrap truncated returns. Checkpoints and periodic matched
 game evaluations are saved under `--out-dir`; `status.json` reports progress.
+Action-distribution movement is logged for diagnosis; it does not reject updates
+or change the configured learning rate. Use game results to assess improvement.
 Ctrl-C stops collection and closes the remote training session.
 
 For the Bronze/Gold/HAL mixture:

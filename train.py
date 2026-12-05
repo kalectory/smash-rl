@@ -30,7 +30,6 @@ parser.add_argument('--workers', type=int, default=16)
 parser.add_argument('--decisions-per-episode', type=int, default=32)
 parser.add_argument('--frame-cap', type=int, default=7200)
 parser.add_argument('--learning-rate', type=float, default=1e-7)
-parser.add_argument('--max-learning-rate', type=float, default=1e-6)
 parser.add_argument('--kl-coeff', type=float, default=.05)
 parser.add_argument('--budget-usd', type=float, default=200)
 parser.add_argument('--port', type=int, default=18481)
@@ -48,7 +47,7 @@ ROOT = Path(args.out_dir).resolve()
 ROOT.mkdir(parents=True, exist_ok=True)
 if (ROOT/'status.json').exists():parser.error('choose a new output directory; existing runs are preserved')
 PLAN = dict(updates=args.updates, decisions_per_episode=args.decisions_per_episode,
-    initial_learning_rate=args.learning_rate, maximum_learning_rate=args.max_learning_rate,
+    initial_learning_rate=args.learning_rate,
     maximum_estimated_gross_usd=args.budget_usd, prefill_per_million=args.prefill_price,
     sample_per_million=args.sample_price, train_per_million=args.train_price, melee_python=sys.executable)
 (ROOT/'config.json').write_text(json.dumps(vars(args),indent=2)+'\n')
@@ -198,14 +197,11 @@ try:
         optimized_future=trainer.optim_step(tinker.AdamParams(learning_rate=lr,beta1=.9,beta2=.95,eps=1e-8,weight_decay=.01,grad_clip_norm=1.))
         trained,optimized=trained_future.result(),optimized_future.result()
         entry['metrics']=trained.metrics;entry['optimizer_metrics']=optimized.metrics
-        after=score(datums);entry['update_tv']=distance(before,after)
-        if entry['update_tv']['mean']>.05 or entry['update_tv']['p95']>.15:raise RuntimeError('Unstable update; preserve checkpoint and diagnose')
         saved=trainer.save_state(f'step-{step}').result()
         private=ROOT/f'checkpoint-{step:02d}-private.json';private.write_text(json.dumps({'provider':'tinker','path':saved.path}));private.chmod(0o600)
         entry['status']='checkpoint_saved';save()
+        after=score(datums);entry['update_tv']=distance(before,after);save()
         sampler=trainer.save_weights_and_get_sampling_client().result()
-        if entry['update_tv']['mean']<.005:lr=min(lr*1.5,PLAN['maximum_learning_rate'])
-        elif entry['update_tv']['mean']>.025:lr=max(lr*.5,1e-8)
         if step%args.validate_every==0 or step==args.updates:
             current_sampler=sampler
             if not state['evaluations']:
