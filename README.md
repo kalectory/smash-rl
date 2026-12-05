@@ -104,15 +104,26 @@ profile uses a three-frame prefix, replans every four frames, and conditions on
 
 ## Train
 
-Set `TINKER_API_KEY` in your environment, then:
+The included trainer uses **Tinker directly**, not Trajectory's training API.
+An agent needs a Linux machine, the ISO and emulator above, model dependencies,
+and a funded Tinker account with access to the chosen model. Set `TINKER_API_KEY`
+in the environment, then:
 
 ```sh
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements-model.txt
 python train.py --out-dir runs/train --updates 8 --workers 16 --budget-usd 200
 ```
 
 This starts from Inkling 2 Mini and trains against CPU levels 7–9 on Battlefield
 and Final Destination. `--checkpoint tinker://...` starts from existing weights.
 `--project-id` selects a Tinker project if needed.
+Training from the base model does not require access to the private HF adapter.
+
+The optional `--policy platform` client in `play.py` calls Trajectory's decision
+API. It does not connect collected games to a Trajectory training run. Using only
+Trajectory SDK credentials for training requires an additional benchmark/reward
+ingestion and training integration; that path is not included here.
 
 Each round collects four sampled one-stock episodes per initial condition, then
 makes one score-centering update with reward advantages centered within each
